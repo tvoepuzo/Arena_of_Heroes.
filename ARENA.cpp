@@ -4,10 +4,10 @@
 #include <string>
 #include <memory>
 #include <fstream>
-#include "json.hpp"
+#include "json.hpp"   // скаченая библ.
 
 using namespace std;
-using json = nlohmann::json;
+using json = nlohmann::json; // использовать сокращенное название.
 
 class Hero {
 private:
@@ -41,7 +41,6 @@ public:
     virtual ~Hero() {}
 };
 
-// Классы персонажей
 class Warrior : public Hero {
 public:
     Warrior() : Hero("Воин", 120, 20) {}
@@ -57,7 +56,6 @@ public:
     Mage() : Hero("Маг", 80, 30) {}
 };
 
-// Создание персонажа
 unique_ptr<Hero> createHero(int choice) {
     if (choice == 1) return make_unique<Warrior>();
     if (choice == 2) return make_unique<Archer>();
@@ -66,7 +64,6 @@ unique_ptr<Hero> createHero(int choice) {
     return nullptr;
 }
 
-// Создание персонажа по имени
 unique_ptr<Hero> createHero(string name) {
     if (name == "Воин") return make_unique<Warrior>();
     if (name == "Лучник") return make_unique<Archer>();
@@ -75,7 +72,6 @@ unique_ptr<Hero> createHero(string name) {
     return nullptr;
 }
 
-// Ввод числа
 int inputNumber(string message, int min, int max) {
     int number;
 
@@ -100,7 +96,7 @@ int inputNumber(string message, int min, int max) {
 
 // Сохранение игры
 void saveGame(Hero& player, Hero& enemy) {
-    json data;
+    json data;  // создание json-объекта
 
     data["player"] = {
         {"name", player.getName()},
@@ -114,15 +110,9 @@ void saveGame(Hero& player, Hero& enemy) {
         {"damage", enemy.getDamage()}
     };
 
-    ofstream file("save.json");
-
-    if (!file.is_open()) {
-        cout << "Ошибка сохранения!\n";
-        return;
-    }
-
-    file << data.dump(4);
-    file.close();
+    ofstream file("save.json");   //класс для записи информации в файл
+    file << data;
+    file.close(); //дескриптор файла, который ОС выдала при открытии
 
     cout << "Игра сохранена!\n";
 }
@@ -130,9 +120,10 @@ void saveGame(Hero& player, Hero& enemy) {
 // Загрузка игры
 bool loadGame(unique_ptr<Hero>& player, unique_ptr<Hero>& enemy) {
     try {
-        ifstream file("save.json");
+        ifstream file("save.json");   // каласс для чтения информации в файле
 
-        if (!file.is_open()) {
+        if (!file.is_open())    // проверка файла (из методички)
+        {
             cout << "Сохранение не найдено!\n";
             return false;
         }
@@ -161,7 +152,6 @@ bool loadGame(unique_ptr<Hero>& player, unique_ptr<Hero>& enemy) {
     }
 }
 
-// Бой
 void battle(Hero& player, Hero& enemy) {
     cout << "\n" << player.getName()
         << " против " << enemy.getName() << "!\n";
